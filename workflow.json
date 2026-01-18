@@ -1,0 +1,312 @@
+{
+  "name": "AI-Driven B2B Outreach Automation",
+  "nodes": [
+    {
+      "parameters": {
+        "fromEmail": "amin.khakpour@simulationteam.com",
+        "toEmail": "={{ $('Append row in sheet').item.json.Email }}",
+        "subject": "=Proposta di Automazione AI per {{ $json.CompanyName }}",
+        "html": "=<div style=\"white-space: pre-wrap; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; font-size: 14px; color: #333; line-height: 1.6;\">\n{{ $json.content.parts[0].text }}\n</div>\n\n<hr style=\"border: 0; border-top: 1px solid #eee; margin: 20px 0;\">\n\n<div style=\"font-family: Arial, sans-serif;\">\n    <p style=\"margin-bottom: 5px;\">Distinti saluti,</p>\n    <p style=\"margin-top: 0;\"><strong>Amin Khakpour</strong><br>\n    <span style=\"color: #7f8c8d; font-size: 0.9em;\">Strategic Engineer | AI Automation Specialist</span></p>\n    \n    <div style=\"margin-top: 15px;\">\n        <img src=\"https://drive.google.com/uc?export=view&id=1nTQ1rAdHUHeqCHZkd1tQBs_acfigRufh\" \n             alt=\"Amin Khakpour Business Card\" \n             width=\"350\" \n             style=\"border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); border: 1px solid #ddd;\">\n    </div>\n    \n    <p style=\"margin-top: 15px; font-size: 0.85em; color: #555;\">\n        📍 Via Trento 43, 16145 Genova, Italy<br>\n        📞 <a href=\"tel:+393515754415\" style=\"color: #2980b9; text-decoration: none;\">+39 351 575 4415</a><br>\n        🌐 <a href=\"http://www.simulationteam.com\" style=\"color: #2980b9; text-decoration: none;\">www.simulationteam.com</a>\n    </p>\n</div>",
+        "options": {
+          "bccEmail": "amin.khakpour@simulationteam.com"
+        }
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [640, -464],
+      "id": "08165cf7-3a03-489b-bbf3-33715f8920ea",
+      "name": "Send email",
+      "credentials": {
+        "smtp": {
+          "id": "jAUj4hF4udsc0k7b",
+          "name": "SMTP account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "models/gemini-2.5-flash",
+          "mode": "list",
+          "cachedResultName": "models/gemini-2.5-flash"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "=Agisci come un esperto consulente di intelligenza artificiale specializzato nel settore Logistica e Trasporti, con sede a Genova. Scrivi un'email a freddo professionale e molto formale (usando il 'Lei') per l'azienda {{ $json.CompanyName }}, che opera nel settore {{ $json.Industry }}.\n\nL'obiettivo è proporre soluzioni di automazione AI su misura per ottimizzare la Supply Chain, accelerare le pratiche di Sdoganamento (Customs) e migliorare l'efficienza nel Freight Forwarding.\n\nLinee guida obbligatorie:\n1. Menziona che conosciamo bene le dinamiche operative del Porto di Genova.\n2. Usa un tono elegante, business e da 'esperto di settore'.\n3. Includi queste parole chiave tecniche: 'Automazione dei flussi', 'Efficienza operativa', 'Ottimizzazione dell'ultimo miglio', 'Riduzione dei costi di gestione'.\n4. Concludی proponendo un breve incontro conoscitivo o un caffè a Genova (zona Porto o centro).\n\nFirma dell'email:\nAmin Khakpour\nEsperto di Automazione AI e Digitalizzazione\nCell: +39 3515754415\nGenova, Italia\n\nImportante: Non superare le 150 parole. Sii conciso.\n\nIMPORTANTE: Restituisci esclusivamente il testo finale dell'email (Oggetto e Corpo). Non aggiungere introduzioni, note o spiegazioni alla fine.\n\nFirma da includere alla fine dell'email:\nCordiali saluti,\n\nAmin Khakpour\nTel: 3515754415"
+            }
+          ]
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.googleGemini",
+      "typeVersion": 1.1,
+      "position": [288, -464],
+      "id": "373bcca9-9f9f-4c7f-8506-eb0322db59fe",
+      "name": "Message a model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "dkBlJ2Y5DinKCLOW",
+          "name": "Google Gemini(PaLM) Api account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [-1520, 16],
+      "id": "72f7cea4-ebdd-42d7-95ad-a2ab81a4c9d1",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "url": "https://maps.googleapis.com/maps/api/place/textsearch/json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "query",
+              "value": "Logistica a Genova"
+            },
+            {
+              "name": "key",
+              "value": "REPLACED_WITH_YOUR_SECURE_API_KEY"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [-1232, 16],
+      "id": "eddb5f79-3a26-4e6b-b54b-a4fcae82a925",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "results",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1,
+      "position": [-976, 16],
+      "id": "090287f8-4a55-4bbf-851c-04f3bb950e22",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "domain": "={{ $json.result.website.replace('https://', '').replace('http://', '').replace('www.', '').split('/')[0] }}",
+        "limit": 1,
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.hunter",
+      "typeVersion": 1,
+      "position": [-208, 16],
+      "id": "b48cf01f-5cb6-4ab7-9940-bd6bd3c41c5f",
+      "name": "Hunter",
+      "credentials": {
+        "hunterApi": {
+          "id": "k8woOnOEgoHB2NHW",
+          "name": "Hunter account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://maps.googleapis.com/maps/api/place/details/json",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "place_id",
+              "value": "={{ $json.place_id }}"
+            },
+            {
+              "name": "fields",
+              "value": "website"
+            },
+            {
+              "name": "key",
+              "value": "REPLACED_WITH_YOUR_SECURE_API_KEY"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [-704, 16],
+      "id": "b99fd25a-2075-41dc-bfa9-01745d819936",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "071a42c7-4d1b-4b0f-931c-e031a99dce0f",
+              "leftValue": "={{ $json.result.website }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.3,
+      "position": [-448, 16],
+      "id": "3b86af17-d9af-42ad-9f02-b7be220e99ef",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "YOUR_SPREADSHEET_ID_HERE",
+          "mode": "list"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Email": "={{ $json.value }}",
+            "CompanyName": "={{ $('Split Out').item.json.name }}",
+            "Industry": "Logistica",
+            "City": "Genova",
+            "Status": "Ready to Send"
+          }
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [0, 16],
+      "id": "03c24200-ab42-458c-827f-a3cafb79c286",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "dVjWAvVrbDC0gjPX",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "amount": 1,
+        "unit": "minutes"
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [832, -208],
+      "id": "b328bfa7-98bc-4537-973e-66fbc4f71ed7",
+      "name": "Wait"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [272, 16],
+      "id": "4c08cbe3-33fe-4dd3-9326-19ebcc3b921f",
+      "name": "Loop Over Items"
+    }
+  ],
+  "connections": {
+    "Send email": {
+      "main": [
+        [
+          { "node": "Wait", "type": "main", "index": 0 },
+          { "node": "Append or update row in sheet", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          { "node": "Send email", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          { "node": "HTTP Request", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          { "node": "Split Out", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          { "node": "HTTP Request1", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          { "node": "Filter", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Hunter": {
+      "main": [
+        [
+          { "node": "Append row in sheet", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          { "node": "Hunter", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          { "node": "Loop Over Items", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          { "node": "Loop Over Items", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [],
+        [
+          { "node": "Message a model", "type": "main", "index": 0 }
+        ]
+      ]
+    }
+  }
+}
